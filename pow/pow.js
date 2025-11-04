@@ -31,16 +31,25 @@ function mine(prefix, difficulty) {
 }
 
 
-try {
-    const prefix = 'Felix';    
-    // 挖掘4个0开头的哈希值
-    const result4 = mine(prefix, 4);
-    console.log(`Nonce: ${JSON.stringify(result4)}`);
+// 导出函数供其他文件使用
+module.exports = {
+    calculateHash,
+    mine
+};
 
-    // 挖掘5个0开头的哈希值
-    const result5 = mine(prefix, 5);
-    console.log(`Nonce: ${JSON.stringify(result5)}`);
-    
-} catch (error) {
-    console.error( error.message);
+// 仅在直接运行此文件时执行以下代码
+if (require.main === module) {
+    try {
+        const prefix = 'Felix';    
+        // 挖掘4个0开头的哈希值
+        const result4 = mine(prefix, 4);
+        console.log(`Nonce: ${JSON.stringify(result4)}`);
+
+        // 挖掘5个0开头的哈希值
+        const result5 = mine(prefix, 5);
+        console.log(`Nonce: ${JSON.stringify(result5)}`);
+        
+    } catch (error) {
+        console.error( error.message);
+    }
 }
